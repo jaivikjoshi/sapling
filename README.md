@@ -1,16 +1,40 @@
-# sapling
+# Leko
 
-A new Flutter project.
+A personal finance app built around one question: can I spend today? Leko works out a daily allowance from your balance, bills, income and savings goals.
 
-## Getting Started
+**Status:** internal beta, not on the App Store yet. Live bank connections aren't wired up. See [RELEASE_READINESS.md](RELEASE_READINESS.md) for what's left.
 
-This project is a starting point for a Flutter application.
+## What it does
 
-A few resources to get you started if this is your first Flutter project:
+- Daily allowance that accounts for upcoming bills and savings goals
+- Recurring bills, recurring income and payday posting
+- Savings goals, nightly closeout and recovery plans after overspending
+- Split expenses and spending reports
+- Leaf, a chat assistant that previews changes before it edits your data
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Built with
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Flutter, Riverpod, go_router, Drift (local SQLite) and Supabase. The Leaf backend is a Cloudflare Worker in [`sapling-backend`](sapling-backend).
+
+## Run it
+
+```bash
+flutter pub get
+cp run_dev.example.sh run_dev.sh   # add your Supabase URL and anon key
+bash run_dev.sh
+```
+
+## Tests
+
+```bash
+flutter test
+```
+
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `lib/domain` | Budget rules, services and schedulers |
+| `lib/data` | Local database, repositories and Supabase |
+| `lib/features` | Screens, grouped by feature |
+| `test` | Unit and widget tests |
